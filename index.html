@@ -36,7 +36,7 @@ button:hover{background:var(--hlbg)}button:focus-visible,input:focus-visible{out
 <body>
 
 <style>
-.top{padding:36px 0 12px}
+.top{padding-top:36px;padding-bottom:12px}
 .top h1{font-size:clamp(46px,8vw,72px);margin:4px 0 8px}
 .top p{margin:0;color:var(--soft);max-width:62ch}
 </style>
@@ -53,15 +53,7 @@ button:hover{background:var(--hlbg)}button:focus-visible,input:focus-visible{out
 .map .on{border-color:var(--pen);box-shadow:4px 4px 0 var(--pen)}.map .on span{color:var(--pen)}
 @media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="wrap">
-<h2>Kogu plaan</h2>
-<div class="map">
-<div class="on"><span>1</span>Harilike murdude jagamine (see leht)</div>
-<div><span>2</span>Pöördarvud lähemalt</div>
-<div><span>3</span>Segaarvude jagamine</div>
-<div><span>4</span>Tehete järjekord ja vormistamine</div>
-</div>
-</section>
+<style>.map a{display:block;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-weight:700;font-size:15px;line-height:1.35;color:var(--ink);text-decoration:none}.map a span{display:block;font-family:"Patrick Hand",cursive;font-size:30px;font-weight:400;color:var(--soft)}.map a:hover{background:var(--hlbg)}.map a.on{border-color:var(--pen);box-shadow:4px 4px 0 var(--pen)}.map a.on span{color:var(--pen)}.nextch{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--ink);border-radius:12px;padding:6px 16px;font-weight:800;color:var(--ink);text-decoration:none;background:var(--card)}.nextch:hover{background:var(--hlbg)}.task .fin.w{flex-direction:row;align-items:center;gap:6px}.task .whole{width:56px;min-height:44px;font-size:18px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.rules>div{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}.rules .big{font-family:"Patrick Hand",cursive;font-size:48px;line-height:1;color:var(--pen)}@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}.red{color:var(--red);font-family:"Patrick Hand",cursive;font-size:20px}.check li{margin:6px 0}</style><section class="wrap"><h2>Kogu plaan</h2><nav class="map" aria-label="Peatükid"><a class="on" href="index.html"><span>1</span>Harilike murdude jagamine (see leht)</a><a href="peatukk-2.html"><span>2</span>Pöördarvud lähemalt</a><a href="peatukk-3.html"><span>3</span>Segaarvude jagamine</a><a href="peatukk-4.html"><span>4</span>Tehete järjekord ja vormistamine</a></nav></section>
 
 <section class="wrap">
 <h2>1. Mida jagamine tegelikult küsib?</h2>
@@ -74,7 +66,7 @@ button:hover{background:var(--hlbg)}button:focus-visible,input:focus-visible{out
 
 <style>
 .jvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.jvp div{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.jvp>div{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
 .jvp .big{font-family:'Patrick Hand',cursive;font-size:56px;line-height:1;color:var(--pen)}
 .jvp h3{margin-top:4px}
 .flip{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:22px;margin:12px 0}
@@ -155,7 +147,8 @@ button:hover{background:var(--hlbg)}button:focus-visible,input:focus-visible{out
 <div class="score"><span class="hand" id="pts">0 XP</span><div class="bar"><i id="barfill"></i></div><span id="cnt">0 / 13</span></div>
 <div id="tasks"></div>
 <div id="final"></div>
-<p style="font-size:14px;color:var(--soft);margin-bottom:40px">Edenemine jääb selle brauseri meelde. <button class="link" id="reset" type="button">Alusta uuesti</button></p>
+<p style="font-size:14px;color:var(--soft);margin-bottom:24px">Edenemine jääb selle brauseri meelde. <button class="link" id="reset" type="button">Alusta uuesti</button></p>
+<p style="margin:8px 0 60px"><a class="nextch" href="peatukk-2.html">Edasi: peatükk 2, pöördarvud lähemalt</a></p>
 </section>
 
 <script>
@@ -202,7 +195,7 @@ let id=0;
 $('tasks').innerHTML=L.map(l=>`<div class="lvl"><h3>${l.t} <span style="font-size:18px;color:var(--soft)">· ${l.x} XP ülesanne</span></h3>${l.items.map(it=>{it.id='t'+(id++);it.x=l.x;return `<div class="task" id="${it.id}"><div class="tq">${it.id.slice(1)*1+1}. ${it.q}</div><div class="ans"><span class="fin"><input inputmode="numeric" aria-label="Vastuse lugeja"><hr><input inputmode="numeric" aria-label="Vastuse nimetaja, täisarvu korral tühi"></span><button type="button" class="chk">Kontrolli</button><button type="button" class="link hb">Vihje</button><div class="hint">${it.h}</div><div class="fb" aria-live="polite"></div></div></div>`}).join('')}</div>`).join('');
 const all=L.flatMap(l=>l.items);
 function score(){const done=all.filter(t=>st[t.id]);const p=done.reduce((s,t)=>s+t.x,0);$('pts').textContent=p+' XP';$('cnt').textContent=done.length+' / '+all.length;$('barfill').style.width=(done.length/all.length*100)+'%';
- const fin=$('final');if(done.length===all.length){fin.style.display='block';fin.innerHTML=`<div class="hand" style="font-size:44px">Peatükk 1 läbitud!</div><p>Kokku ${p} XP. Murdude jagamine on nüüd sinu oma. Järgmine missioon: pöördarvud ja segaarvud.</p><div class="joke" style="display:inline-block">Miks murrud kunagi ei tülitse? Sest nad leiavad alati ühise nimetaja.</div>`}else fin.style.display='none'}
+ const fin=$('final');if(done.length===all.length){fin.style.display='block';fin.innerHTML=`<div class="hand" style="font-size:44px">Peatükk 1 läbitud!</div><p>Kokku ${p} XP. Murdude jagamine on nüüd sinu oma. Järgmine missioon: <a href="peatukk-2.html">peatükk 2, pöördarvud</a>.</p><div class="joke" style="display:inline-block">Miks murrud kunagi ei tülitse? Sest nad leiavad alati ühise nimetaja.</div>`}else fin.style.display='none'}
 all.forEach(t=>{if(st[t.id]){const el=$(t.id);el.classList.add('ok');const [i1,i2]=el.querySelectorAll('input');i1.value=t.a[0];i2.value=t.a[1]===1?'':t.a[1];el.querySelector('.fb').className='fb y';el.querySelector('.fb').textContent='Lahendatud.'}});
 $('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=b.closest('.task'),t=all.find(x=>x.id===el.id);
  if(b.classList.contains('hb')){el.querySelector('.hint').classList.toggle('show');return}
