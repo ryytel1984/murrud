@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murdude jagamine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sõbralik, naljakas, aga selge - nagu hea järeleaitaja, kes on ise ka kunagi 12 olnud
+   IDEA: ruuduline matemaatikavihik, kuhu keegi on markeriga joonistanud ja punase pastakaga parandanud
+   PICTURE: "Mahutaja" - riba, millesse laotakse murrutükke ja loetakse, mitu korda mahub
+   COLOUR and TYPE: valge ruuduline paber, pastakasinine, markerikollane, õpetaja punane; Patrick Hand + Nunito
+   LAYOUT: üks veerg vihikulehena, peatükid järjest, harjutused lõpus nagu kontrolltöö */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171b21);--grid:light-dark(#dfe8f6,#232a34);--ink:light-dark(#1d2633,#e6ebf2);--soft:light-dark(#4d5a6c,#a9b4c3);--pen:light-dark(#2350c2,#7ea2ff);--hl:light-dark(#ffe14d,#a8890f);--hlbg:light-dark(#fff6bf,#3a3214);--red:light-dark(#d02b22,#ff7b70);--ok:light-dark(#137a3d,#5fd38d);--card:light-dark(#ffffff,#1e242c);--line:light-dark(#c9d4e4,#36404d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,.hand{font-family:'Patrick Hand',Nunito,cursive;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,44px);margin:0 0 12px;color:var(--pen)}
+h3{font-size:26px;margin:0 0 6px}
+.f{font-style:normal;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-weight:800}.f b:first-child{border-bottom:2px solid currentColor;padding:0 3px}.f b{font-weight:800}
+.mark{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%);padding:0 2px}
+.joke{font-family:'Patrick Hand',cursive;font-size:22px;line-height:1.3;background:var(--hlbg);border-radius:4px 18px 6px 16px;padding:14px 18px;margin:18px 0;transform:rotate(-.6deg)}
+.joke::before{content:'Nali: ';color:var(--red)}
+.life{border:2px dashed var(--pen);border-radius:14px;padding:14px 18px;margin:18px 0;background:var(--card)}
+.life strong{color:var(--pen)}
+section{padding:40px 0 8px}
+button,input{font:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer;font-weight:800}
+button:hover{background:var(--hlbg)}button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:36px 0 12px}
+.top h1{font-size:clamp(46px,8vw,72px);margin:4px 0 8px}
+.top p{margin:0;color:var(--soft);max-width:62ch}
+</style>
+<header class="wrap top">
+<div class="hand" style="font-size:22px;color:var(--red)">Matemaatika missioon · peatükk 1 / 4</div>
+<h1>Murdude jagamine</h1>
+<p>Siit saad selgeks, kuidas üht murdu teisega jagada. Alguses vaatame, mis jagamine üldse on, siis õpid ühe supernipi ja lõpuks on ülesanded, mis ütlevad kohe, kas vastus on õige.</p>
+</header>
+
+<style>
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map div{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--card);font-weight:700;font-size:15px;line-height:1.35}
+.map div span{display:block;font-family:'Patrick Hand',cursive;font-size:30px;font-weight:400;color:var(--soft)}
+.map .on{border-color:var(--pen);box-shadow:4px 4px 0 var(--pen)}.map .on span{color:var(--pen)}
+@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap">
+<h2>Kogu plaan</h2>
+<div class="map">
+<div class="on"><span>1</span>Harilike murdude jagamine (see leht)</div>
+<div><span>2</span>Pöördarvud lähemalt</div>
+<div><span>3</span>Segaarvude jagamine</div>
+<div><span>4</span>Tehete järjekord ja vormistamine</div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>1. Mida jagamine tegelikult küsib?</h2>
+<p>Jagamine küsib: <span class="mark">mitu korda mahub teine arv esimese sisse?</span> <b>12 : 3</b> tähendab, et 3 mahub 12 sisse 4 korda. Murdudega on täpselt sama küsimus, lihtsalt tükid on väiksemad.</p>
+<div class="life"><strong>Päris elu:</strong> sul on 3 liitrit limonaadi ja iga klaas võtab <i class="f"><b>1</b><b>4</b></i> liitrit. Mitu klaasi saad? Igasse liitrisse mahub 4 klaasi, seega 3 liitrisse 12 klaasi. Just arvutasid: 3 : <i class="f"><b>1</b><b>4</b></i> = 12.</div>
+<p>Märkasid midagi imelikku? <b>Jagasime ja tulemus läks suuremaks.</b> See juhtub alati, kui jagad millegagi, mis on väiksem kui 1. Väikseid tükke mahub lihtsalt palju.</p>
+<div class="joke">Jagamine murruga on ainus koht elus, kus jagades saad rohkem. Kommidega see kahjuks ei tööta - väike vend ei lase.</div>
+
+</section>
+
+<style>
+.jvp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.jvp div{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.jvp .big{font-family:'Patrick Hand',cursive;font-size:56px;line-height:1;color:var(--pen)}
+.jvp h3{margin-top:4px}
+.flip{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:22px;margin:12px 0}
+.flip .arrow{font-family:'Patrick Hand',cursive;color:var(--red);font-size:28px}
+@media(max-width:600px){.jvp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap">
+<h2>2. Supernipp: J-V-P</h2>
+<p>Ribasid joonistada on tore, aga kontrolltöös pole selleks aega. Selle jaoks on kolmeastmeline nipp. Pane tähele nime: <b>Jäta - Vaheta - Pööra</b>.</p>
+<div class="jvp">
+<div><div class="big">J</div><h3>Jäta</h3>Esimene murd jääb täpselt nii, nagu ta on. Ära puutu.</div>
+<div><div class="big">V</div><h3>Vaheta</h3>Jagamismärk ( : ) vahetub korrutusmärgiks ( · ).</div>
+<div><div class="big">P</div><h3>Pööra</h3>Teine murd pööratakse tagurpidi: lugeja läheb alla, nimetaja üles.</div>
+</div>
+<p>Tagurpidi pööratud murdu nimetatakse <span class="mark">pöördarvuks</span>. Pöördarvudega tegeleme peatükis 2 põhjalikumalt, praegu piisab sellest:</p>
+<div class="flip"><i class="f"><b>2</b><b>3</b></i><span class="arrow">pööra</span><i class="f"><b>3</b><b>2</b></i><span style="width:24px"></span><i class="f"><b>1</b><b>7</b></i><span class="arrow">pööra</span><i class="f"><b>7</b><b>1</b></i> = 7<span style="width:24px"></span>5 = <i class="f"><b>5</b><b>1</b></i><span class="arrow">pööra</span><i class="f"><b>1</b><b>5</b></i></div>
+<p>Täisarvu pööramiseks kirjuta ta esmalt murruna: 5 on sama mis <i class="f"><b>5</b><b>1</b></i>.</p>
+<div class="joke">Pöördarv on nagu pannkook: viskad pannilt õhku ja see maandub teistpidi. Kui maandub põrandale, siis alusta otsast peale.</div>
+<p>Pärast J-V-P-d on sul tavaline korrutamine - ja murde korrutada sa juba oskad: <b>lugeja korda lugeja, nimetaja korda nimetaja</b>. Lõpuks taanda.</p>
+</section>
+
+<style>
+.ex{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.ex .steps{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.ex .st{display:none;align-items:center;flex-wrap:wrap;gap:6px;font-size:21px}
+.ex .st.show{display:flex}
+.ex .st em{font-style:normal;font-size:15px;color:var(--soft);flex-basis:100%}
+.ex .q{font-size:24px;font-weight:800}
+</style>
+<section class="wrap">
+<h2>3. Näited samm-sammult</h2>
+<p>Vajuta „Järgmine samm" ja proovi enne vajutamist ise ära arvata, mis tuleb.</p>
+<div id="examples"></div>
+<div class="life"><strong>Kuidas vihikusse kirjutada:</strong> kõik ühele reale, võrdusmärkidega. Õpetaja tahab näha vahesamme, mitte ainult vastust. Näiteks: <span style="white-space:nowrap"><i class="f"><b>2</b><b>3</b></i> : <i class="f"><b>4</b><b>5</b></i> = <i class="f"><b>2 · 5</b><b>3 · 4</b></i> = <i class="f"><b>10</b><b>12</b></i> = <i class="f"><b>5</b><b>6</b></i></span></div>
+<div class="joke">Õpetaja: „Juku, sul on 10 kommi ja annad pooled vennale. Mitu sul jääb?" Juku: „10." „Sa ei oska murde!" „Teie ei tunne mu venda."</div>
+</section>
+
+<style>
+.traps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trap{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.trap h3{color:var(--red);font-size:24px}
+.trap .bad{font-size:19px;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+@media(max-width:600px){.traps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap">
+<h2>4. Lõksud, kuhu kõik kukuvad</h2>
+<div class="traps">
+<div class="trap"><h3>Pöörasid vale murru</h3><div class="bad"><i class="f"><b>3</b><b>2</b></i> · <i class="f"><b>4</b><b>5</b></i></div>Pöörata tohib ainult teist murdu - seda, millega jagad. Esimene on J ehk „jäta".</div>
+<div class="trap"><h3>Pöörasid mõlemad</h3><div class="bad"><i class="f"><b>3</b><b>2</b></i> · <i class="f"><b>5</b><b>4</b></i></div>Kaks pööramist on nagu kaks korda pannkooki visata: kõik on jälle valepidi.</div>
+<div class="trap"><h3>Märk jäi vahetamata</h3><div class="bad"><i class="f"><b>2</b><b>3</b></i> : <i class="f"><b>5</b><b>4</b></i></div>Kui pöörasid, pead ka märgi vahetama. P ilma V-ta ei loe.</div>
+<div class="trap"><h3>Jätsid taandamata</h3><div class="bad"><i class="f"><b>10</b><b>12</b></i></div>Õige väärtus, aga vastus peab olema taandatud: <i class="f"><b>5</b><b>6</b></i>. See on nagu jalgpallis väravani joosta ja palli mitte lüüa.</div>
+</div>
+<div class="life"><strong>Päris elu:</strong> ema ütleb, et su toas on ainult pool korda. Mitu korda pead koristama, et tuba oleks 2 korda korras? 2 : <i class="f"><b>1</b><b>2</b></i> = 4 koristamist. Matemaatika on mõnikord julm.</div>
+</section>
+
+<style>
+.score{position:sticky;top:8px;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;margin:14px 0}
+.score .hand{font-size:26px}
+.bar{flex:1 1 160px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--hl);transition:width .4s}
+.lvl{margin-top:26px}
+.task{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.task.ok{border-color:var(--ok)}
+.task .tq{font-size:20px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.task .ans{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.task .fin{display:inline-flex;flex-direction:column;gap:4px;align-items:center}
+.task .fin input{width:64px;min-height:44px;font-size:18px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.task .fin hr{width:64px;margin:0;border:0;border-top:2px solid var(--ink)}
+.task .fb{font-family:'Patrick Hand',cursive;font-size:21px;line-height:1.25;flex-basis:100%}
+.task .fb.y{color:var(--ok)}.task .fb.n{color:var(--red)}
+.task .hint{display:none;font-size:15px;color:var(--soft);flex-basis:100%}
+.task .hint.show{display:block}
+.link{background:none;border:0;color:var(--pen);text-decoration:underline;padding:0 4px;font-weight:700}
+#final{display:none;text-align:center;margin:28px 0 60px;padding:24px;border:3px solid var(--ink);border-radius:22px;background:var(--hlbg)}
+</style>
+<section class="wrap">
+<h2>5. Nüüd sinu kord</h2>
+<p>Kirjuta vastus murruna: lugeja ülemisse kasti, nimetaja alumisse. Kui vastus on täisarv, jäta alumine kast tühjaks. Vastus peab olema taandatud. Kui tuleb liigmurd (näiteks <i class="f"><b>3</b><b>2</b></i>), jäta see nii - segaarvud tulevad peatükis 3.</p>
+<div class="score"><span class="hand" id="pts">0 XP</span><div class="bar"><i id="barfill"></i></div><span id="cnt">0 / 13</span></div>
+<div id="tasks"></div>
+<div id="final"></div>
+<p style="font-size:14px;color:var(--soft);margin-bottom:40px">Edenemine jääb selle brauseri meelde. <button class="link" id="reset" type="button">Alusta uuesti</button></p>
+</section>
+
+<script>
+{
+const g=(a,b)=>b?g(b,a%b):Math.abs(a);
+const F=(n,d)=>d===1?`<b style="font-size:inherit">${n}</b>`:`<i class="f"><b>${n}</b><b>${d}</b></i>`;
+const $=id=>document.getElementById(id);
+
+/* Näited */
+const ex=[
+ {q:[2,3,4,5],s:[['J-V-P: esimene jääb, märk vahetub, teine pööratakse',`${F(2,3)} · ${F(5,4)}`],['Lugeja korda lugeja, nimetaja korda nimetaja',`${F('2 · 5','3 · 4')} = ${F(10,12)}`],['Taanda 2-ga',`${F(5,6)}`]]},
+ {q:[3,4,3,8],s:[['J-V-P',`${F(3,4)} · ${F(8,3)}`],['Korruta: lugeja korda lugeja, nimetaja korda nimetaja',`${F('3 · 8','4 · 3')} = ${F(24,12)}`],['Taanda 12-ga. Vastus on täisarv: 3/8 mahub 3/4 sisse 2 korda',`2`]]},
+ {q:[4,1,2,3],s:[['Täisarv murruks',`${F(4,1)} : ${F(2,3)}`],['J-V-P',`${F(4,1)} · ${F(3,2)} = ${F(12,2)}`],['Taanda',`6`]]},
+ {q:[5,6,10,1],s:[['Täisarv murruks: 10 = 10/1',`${F(5,6)} : ${F(10,1)}`],['J-V-P: 10/1 pööratuna on 1/10',`${F(5,6)} · ${F(1,10)} = ${F(5,60)}`],['Taanda 5-ga. Jagasime 10-ga, seega vastus läks väiksemaks - nii peabki',`${F(1,12)}`]]}
+];
+$('examples').innerHTML=ex.map((e,i)=>`<div class="ex"><div class="q">Näide ${i+1}: ${F(e.q[0],e.q[1])} : ${F(e.q[2],e.q[3])}</div><div class="steps">${e.s.map((s,j)=>`<div class="st${j===0?'':''}"><em>Samm ${j+1}: ${s[0]}</em>= ${s[1]}</div>`).join('')}</div><button type="button" data-e="${i}">Järgmine samm</button></div>`).join('');
+$('examples').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const box=b.parentElement,hid=box.querySelector('.st:not(.show)');if(hid)hid.classList.add('show');if(!box.querySelector('.st:not(.show)')){b.textContent='Valmis!';b.disabled=true}});
+
+/* Ülesanded */
+const L=[
+ {t:'Soojendus',x:10,items:[
+  {q:`${F(1,2)} : ${F(1,4)}`,a:[2,1],h:'Mitu veerandit mahub poole sisse? Või J-V-P: 1/2 · 4/1.'},
+  {q:`${F(3,5)} : ${F(1,5)}`,a:[3,1],h:'Mitu viiendikku mahub kolme viiendiku sisse?'},
+  {q:`2 : ${F(1,3)}`,a:[6,1],h:'Igasse tervesse mahub 3 kolmandikku. Kui palju kahte?'},
+  {q:`${F(1,3)} : 2`,a:[1,6],h:'2 = 2/1, pööratuna 1/2. Seega 1/3 · 1/2.'}]},
+ {t:'Põhitase',x:15,items:[
+  {q:`${F(2,3)} : ${F(4,9)}`,a:[3,2],h:'2/3 · 9/4. Taanda enne korrutamist: 2 ja 4, 3 ja 9.'},
+  {q:`${F(5,8)} : ${F(5,6)}`,a:[3,4],h:'5/8 · 6/5. Viied taanduvad ära.'},
+  {q:`${F(4,9)} : ${F(2,3)}`,a:[2,3],h:'4/9 · 3/2 = 12/18. Taanda.'},
+  {q:`6 : ${F(3,4)}`,a:[8,1],h:'6/1 · 4/3 = 24/3.'},
+  {q:`${F(3,7)} : 6`,a:[1,14],h:'3/7 · 1/6 = 3/42. Taanda 3-ga.'}]},
+ {t:'Päris elu',x:20,items:[
+  {q:`Telefoni aku on ${F(3,4)} täis. Üks mänguvoor võtab ${F(1,8)} akut. Mitu vooru saad mängida? (Ema ütleb tavaliselt „pane telefon ära" juba 2. voorus, aga meie arvutame teoorias.)`,a:[6,1],h:'3/4 : 1/8. Mitu kaheksandikku mahub kolme veerandi sisse?'},
+  {q:`Kannus on ${F(3,2)} liitrit morssi. Iga klaas võtab ${F(3,10)} liitrit. Mitu klaasi saad?`,a:[5,1],h:'3/2 · 10/3. Kolmed taanduvad.'},
+  {q:`5 sõpra jooksevad teatejooksu ${F(5,6)} km pikkusel rajal. Igaüks jookseb sama pika lõigu. Mitu km jookseb üks?`,a:[1,6],h:'5/6 : 5 = 5/6 · 1/5.'}]},
+ {t:'Bossivõitlus',x:40,items:[
+  {q:`${F(9,16)} : ${F(3,4)} : ${F(3,8)} <span style="font-size:15px;font-weight:600;color:var(--soft)">(jaga vasakult paremale: kõigepealt kaks esimest, siis tulemus kolmandaga)</span>`,a:[2,1],h:'Esimene samm: 9/16 · 4/3 = 3/4. Teine samm: 3/4 : 3/8.'}]}
+];
+const yes=['Täpselt! Su aju sai just tasemetõusu.','Õige! Kui see oleks videomäng, kõlaks praegu level-up heli.','Puhas töö. Isegi kalkulaator noogutab tunnustavalt.','Jess! Matemaatikaõpetaja pühib kuskil rõõmupisarat.','Õige! Pannkook maandus täpselt pannile.'];
+const no=['Mitte päris. Isegi GPS sõidab vahel valest kohast - arvuta uuesti.','Hups. Kontrolli: kas pöörasid teise murru, mitte esimese?','Peaaegu, aga mitte päris. Vaata vihjet, kui jääd toppama.','Vale vastus, aga hea uudis: proovida võib nii palju kui tahad.'];
+let st={};try{st=JSON.parse(localStorage.getItem('murd1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('murd1',JSON.stringify(st))}catch(e){}};
+let id=0;
+$('tasks').innerHTML=L.map(l=>`<div class="lvl"><h3>${l.t} <span style="font-size:18px;color:var(--soft)">· ${l.x} XP ülesanne</span></h3>${l.items.map(it=>{it.id='t'+(id++);it.x=l.x;return `<div class="task" id="${it.id}"><div class="tq">${it.id.slice(1)*1+1}. ${it.q}</div><div class="ans"><span class="fin"><input inputmode="numeric" aria-label="Vastuse lugeja"><hr><input inputmode="numeric" aria-label="Vastuse nimetaja, täisarvu korral tühi"></span><button type="button" class="chk">Kontrolli</button><button type="button" class="link hb">Vihje</button><div class="hint">${it.h}</div><div class="fb" aria-live="polite"></div></div></div>`}).join('')}</div>`).join('');
+const all=L.flatMap(l=>l.items);
+function score(){const done=all.filter(t=>st[t.id]);const p=done.reduce((s,t)=>s+t.x,0);$('pts').textContent=p+' XP';$('cnt').textContent=done.length+' / '+all.length;$('barfill').style.width=(done.length/all.length*100)+'%';
+ const fin=$('final');if(done.length===all.length){fin.style.display='block';fin.innerHTML=`<div class="hand" style="font-size:44px">Peatükk 1 läbitud!</div><p>Kokku ${p} XP. Murdude jagamine on nüüd sinu oma. Järgmine missioon: pöördarvud ja segaarvud.</p><div class="joke" style="display:inline-block">Miks murrud kunagi ei tülitse? Sest nad leiavad alati ühise nimetaja.</div>`}else fin.style.display='none'}
+all.forEach(t=>{if(st[t.id]){const el=$(t.id);el.classList.add('ok');const [i1,i2]=el.querySelectorAll('input');i1.value=t.a[0];i2.value=t.a[1]===1?'':t.a[1];el.querySelector('.fb').className='fb y';el.querySelector('.fb').textContent='Lahendatud.'}});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=b.closest('.task'),t=all.find(x=>x.id===el.id);
+ if(b.classList.contains('hb')){el.querySelector('.hint').classList.toggle('show');return}
+ const [i1,i2]=el.querySelectorAll('input'),fb=el.querySelector('.fb');
+ const n=parseInt(i1.value),d=i2.value.trim()===''?1:parseInt(i2.value);
+ if(isNaN(n)||isNaN(d)||d===0){fb.className='fb n';fb.textContent='Kirjuta vastusesse numbrid. Nimetaja ei tohi olla 0.';return}
+ if(n*t.a[1]===d*t.a[0]){if(g(n,d)!==1&&d!==1){fb.className='fb n';fb.textContent='Väärtus on õige, aga taanda veel! Lõpuvastus peab olema lihtsaimal kujul.';return}
+  fb.className='fb y';fb.textContent=yes[Math.floor(Math.random()*yes.length)]+` +${t.x} XP`;el.classList.add('ok');st[t.id]=1;save();score()}
+ else{fb.className='fb n';fb.textContent=no[Math.floor(Math.random()*no.length)]}});
+$('tasks').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.closest('.task').querySelector('.chk').click()});
+$('reset').addEventListener('click',()=>{st={};save();location.reload()});
+score();
+}
+</script>
+</body>
+</html>
